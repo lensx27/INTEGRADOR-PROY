@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{shared/head :: head('Administrador')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <div class="header">
+        <div>
+            <h1>Panel de administrador</h1>
+            <p class="subtitle">Usuarios registrados y avance de tareas completadas.</p>
+        </div>
+    </div>
+    <div class="table-wrap admin-table">
+        <p class="empty" th:if="${#lists.isEmpty(progresos)}">No hay usuarios registrados.</p>
+        <table th:if="${!#lists.isEmpty(progresos)}">
+            <thead>
+            <tr>
+                <th>Usuario</th>
+                <th>Correo</th>
+                <th>Rol</th>
+                <th>Tareas</th>
+                <th>Habitos</th>
+                <th>Progreso</th>
+                <th>Estado</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${progresos}">
+                <td>
+                    <div class="user-cell">
+                        <span class="avatar" th:text="${#strings.substring(item.usuario.nombres, 0, 1)}">U</span>
+                        <div>
+                            <strong th:text="${item.usuario.nombres + ' ' + item.usuario.apellidos}"></strong>
+                            <small th:text="'ID ' + ${item.usuario.idUsuario}"></small>
+                        </div>
+                    </div>
+                </td>
+                <td th:text="${item.usuario.correo}"></td>
+                <td><span class="pill" th:text="${item.usuario.rol}"></span></td>
+                <td th:text="${item.tareasCompletadas + ' / ' + item.totalTareas}"></td>
+                <td th:text="${item.totalHabitos}"></td>
+                <td>
+                    <div class="progress">
+                        <span th:style="'width:' + ${item.porcentaje} + '%'"></span>
+                    </div>
+                    <small th:text="${item.porcentaje + '% completado'}"></small>
+                </td>
+                <td><span class="pill" th:text="${item.usuario.estadoUsuario}"></span></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

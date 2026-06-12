@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{shared/head :: head('Usuario')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <div class="header">
+        <h1 th:text="${usuario.idUsuario == null ? 'Nuevo usuario' : 'Editar usuario'}"></h1>
+        <a class="btn secondary" th:href="@{/usuarios}">Volver</a>
+    </div>
+    <form class="form-panel" th:action="@{/usuarios/guardar}" th:object="${usuario}" method="post">
+        <input type="hidden" th:field="*{idUsuario}">
+        <div class="grid">
+            <div class="field"><label>Nombres</label><input th:field="*{nombres}" required></div>
+            <div class="field"><label>Apellidos</label><input th:field="*{apellidos}" required></div>
+            <div class="field"><label>Correo</label><input type="email" th:field="*{correo}" required></div>
+            <div class="field"><label>Contrasena</label><input type="password" th:field="*{contrasena}" required></div>
+            <div class="field"><label>Foto de perfil</label><input th:field="*{fotoPerfil}"></div>
+            <div class="field">
+                <label>Rol</label>
+                <select th:field="*{rol}" required>
+                    <option value="USUARIO">USUARIO</option>
+                    <option value="ADMIN">ADMIN</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Estado</label>
+                <select th:field="*{estadoUsuario}" required>
+                    <option value="ACTIVO">ACTIVO</option>
+                    <option value="INACTIVO">INACTIVO</option>
+                </select>
+            </div>
+        </div>
+        <div class="actions" style="margin-top:18px"><button class="btn" type="submit">Guardar</button></div>
+    </form>
+</main>
+</body>
+</html>

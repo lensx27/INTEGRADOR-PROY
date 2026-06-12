@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{shared/head :: head('Recordatorio')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <div class="header">
+        <h1 th:text="${recordatorio.idRecordatorio == null ? 'Nuevo recordatorio' : 'Editar recordatorio'}"></h1>
+        <a class="btn secondary" th:href="@{/recordatorios}">Volver</a>
+    </div>
+    <form class="form-panel" th:action="@{/recordatorios/guardar}" th:object="${recordatorio}" method="post">
+        <input type="hidden" th:field="*{idRecordatorio}">
+        <div class="grid">
+            <div class="field"><label>Fecha y hora</label><input type="datetime-local" th:field="*{fechaHora}" required></div>
+            <div class="field">
+                <label>Estado</label>
+                <select th:field="*{estadoRecordatorio}" required>
+                    <option value="">Seleccione</option>
+                    <option value="PENDIENTE">PENDIENTE</option>
+                    <option value="ENVIADO">ENVIADO</option>
+                    <option value="CANCELADO">CANCELADO</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Usuario</label>
+                <select th:field="*{usuario.idUsuario}" required>
+                    <option value="">Seleccione</option>
+                    <option th:each="usuario : ${usuarios}" th:value="${usuario.idUsuario}" th:text="${usuario.nombres + ' ' + usuario.apellidos}"></option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Tarea</label>
+                <select th:field="*{tarea.idTarea}" required>
+                    <option value="">Seleccione</option>
+                    <option th:each="tarea : ${tareas}" th:value="${tarea.idTarea}" th:text="${tarea.titulo}"></option>
+                </select>
+            </div>
+            <div class="field full"><label>Mensaje</label><textarea th:field="*{mensajeRecordatorio}" required></textarea></div>
+        </div>
+        <div class="actions" style="margin-top:18px"><button class="btn" type="submit">Guardar</button></div>
+    </form>
+</main>
+</body>
+</html>

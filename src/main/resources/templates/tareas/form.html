@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{shared/head :: head('Tarea')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <div class="header">
+        <h1 th:text="${tarea.idTarea == null ? 'Nueva tarea' : 'Editar tarea'}"></h1>
+        <a class="btn secondary" th:href="@{/tareas}">Volver</a>
+    </div>
+    <form class="form-panel" th:action="@{/tareas/guardar}" th:object="${tarea}" method="post">
+        <input type="hidden" th:field="*{idTarea}">
+        <div class="grid">
+            <div class="field"><label>Titulo</label><input th:field="*{titulo}" required></div>
+            <div class="field"><label>Fecha vencimiento</label><input type="date" th:field="*{fechaVencimiento}" required></div>
+            <div class="field">
+                <label>Prioridad</label>
+                <select th:field="*{prioridad}" required>
+                    <option value="">Seleccione</option>
+                    <option value="BAJA">BAJA</option>
+                    <option value="MEDIA">MEDIA</option>
+                    <option value="ALTA">ALTA</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Estado</label>
+                <select th:field="*{estadoTarea}" required>
+                    <option value="">Seleccione</option>
+                    <option value="PENDIENTE">PENDIENTE</option>
+                    <option value="EN_PROCESO">EN_PROCESO</option>
+                    <option value="COMPLETADA">COMPLETADA</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Usuario</label>
+                <select th:field="*{usuario.idUsuario}" required>
+                    <option value="">Seleccione</option>
+                    <option th:each="usuario : ${usuarios}" th:value="${usuario.idUsuario}" th:text="${usuario.nombres + ' ' + usuario.apellidos}"></option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Categoria</label>
+                <select th:field="*{categoria.idCategoria}" required>
+                    <option value="">Seleccione</option>
+                    <option th:each="categoria : ${categorias}" th:value="${categoria.idCategoria}" th:text="${categoria.nombreCategoria}"></option>
+                </select>
+            </div>
+            <div class="field full"><label>Descripcion</label><textarea th:field="*{descripcionTarea}"></textarea></div>
+        </div>
+        <div class="actions" style="margin-top:18px"><button class="btn" type="submit">Guardar</button></div>
+    </form>
+</main>
+</body>
+</html>

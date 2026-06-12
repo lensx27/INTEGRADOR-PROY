@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{shared/head :: head('Habito')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <div class="header">
+        <h1 th:text="${habito.idHabito == null ? 'Nuevo habito' : 'Editar habito'}"></h1>
+        <a class="btn secondary" th:href="@{/habitos}">Volver</a>
+    </div>
+    <form class="form-panel" th:action="@{/habitos/guardar}" th:object="${habito}" method="post">
+        <input type="hidden" th:field="*{idHabito}">
+        <div class="grid">
+            <div class="field"><label>Nombre</label><input th:field="*{nombreHabito}" required></div>
+            <div class="field"><label>Frecuencia</label><input th:field="*{frecuencia}" placeholder="Diaria, semanal..." required></div>
+            <div class="field"><label>Fecha inicio</label><input type="date" th:field="*{fechaInicio}" required></div>
+            <div class="field">
+                <label>Estado</label>
+                <select th:field="*{estadoHabito}" required>
+                    <option value="">Seleccione</option>
+                    <option value="ACTIVO">ACTIVO</option>
+                    <option value="PAUSADO">PAUSADO</option>
+                    <option value="FINALIZADO">FINALIZADO</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Usuario</label>
+                <select th:field="*{usuario.idUsuario}" required>
+                    <option value="">Seleccione</option>
+                    <option th:each="usuario : ${usuarios}" th:value="${usuario.idUsuario}" th:text="${usuario.nombres + ' ' + usuario.apellidos}"></option>
+                </select>
+            </div>
+            <div class="field full"><label>Descripcion</label><textarea th:field="*{descripcionHabito}"></textarea></div>
+        </div>
+        <div class="actions" style="margin-top:18px"><button class="btn" type="submit">Guardar</button></div>
+    </form>
+</main>
+</body>
+</html>

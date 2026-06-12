@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{shared/head :: head('Notificaciones')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <div class="header">
+        <h1>Notificaciones</h1>
+        <a class="btn" th:href="@{/notificaciones/nuevo}">Nueva notificacion</a>
+    </div>
+    <div class="table-wrap">
+        <p class="empty" th:if="${#lists.isEmpty(notificaciones)}">No hay notificaciones registradas.</p>
+        <table th:if="${!#lists.isEmpty(notificaciones)}">
+            <thead><tr><th>ID</th><th>Titulo</th><th>Fecha</th><th>Tipo</th><th>Estado</th><th>Usuario</th><th>Tarea</th><th>Acciones</th></tr></thead>
+            <tbody>
+            <tr th:each="notificacion : ${notificaciones}">
+                <td th:text="${notificacion.idNotificacion}"></td>
+                <td th:text="${notificacion.titulo}"></td>
+                <td th:text="${notificacion.fechaEnvio}"></td>
+                <td th:text="${notificacion.tipoNotificacion}"></td>
+                <td th:text="${notificacion.estadoNotificacion}"></td>
+                <td th:text="${notificacion.usuario.nombres + ' ' + notificacion.usuario.apellidos}"></td>
+                <td th:text="${notificacion.tarea != null ? notificacion.tarea.titulo : 'Sin tarea'}"></td>
+                <td class="actions">
+                    <a class="btn secondary" th:href="@{/notificaciones/editar/{id}(id=${notificacion.idNotificacion})}">Editar</a>
+                    <a class="btn danger" th:href="@{/notificaciones/eliminar/{id}(id=${notificacion.idNotificacion})}" onclick="return confirm('Eliminar registro?')">Eliminar</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

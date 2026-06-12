@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{shared/head :: head('Seguimientos')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <div class="header">
+        <h1>Seguimientos</h1>
+        <a class="btn" th:href="@{/seguimientos/nuevo}">Nuevo seguimiento</a>
+    </div>
+    <div class="table-wrap">
+        <p class="empty" th:if="${#lists.isEmpty(seguimientos)}">No hay seguimientos registrados.</p>
+        <table th:if="${!#lists.isEmpty(seguimientos)}">
+            <thead><tr><th>ID</th><th>Habito</th><th>Fecha</th><th>Cumplimiento</th><th>Observacion</th><th>Acciones</th></tr></thead>
+            <tbody>
+            <tr th:each="seguimiento : ${seguimientos}">
+                <td th:text="${seguimiento.idSeguimiento}"></td>
+                <td th:text="${seguimiento.habito.nombreHabito}"></td>
+                <td th:text="${seguimiento.fechaRegistro}"></td>
+                <td th:text="${seguimiento.cumplimiento}"></td>
+                <td th:text="${seguimiento.observacion}"></td>
+                <td class="actions">
+                    <a class="btn secondary" th:href="@{/seguimientos/editar/{id}(id=${seguimiento.idSeguimiento})}">Editar</a>
+                    <a class="btn danger" th:href="@{/seguimientos/eliminar/{id}(id=${seguimiento.idSeguimiento})}" onclick="return confirm('Eliminar registro?')">Eliminar</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="auth-page">
+<main class="auth-shell">
+    <section class="auth-copy">
+        <p class="eyebrow">TaskFlow</p>
+        <h1>Crea tu espacio de productividad.</h1>
+        <p>Registra tu usuario y empieza a organizar tus actividades.</p>
+    </section>
+    <section class="auth-card">
+        <h2>Registro</h2>
+        <form th:action="@{/registro}" th:object="${registroForm}" method="post">
+            <div class="grid compact">
+                <div class="field">
+                    <label>Nombres</label>
+                    <input th:field="*{nombres}" required>
+                    <span class="error" th:if="${#fields.hasErrors('nombres')}" th:errors="*{nombres}"></span>
+                </div>
+                <div class="field">
+                    <label>Apellidos</label>
+                    <input th:field="*{apellidos}" required>
+                    <span class="error" th:if="${#fields.hasErrors('apellidos')}" th:errors="*{apellidos}"></span>
+                </div>
+            </div>
+            <div class="field">
+                <label>Correo</label>
+                <input type="email" th:field="*{correo}" required>
+                <span class="error" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></span>
+            </div>
+            <div class="field">
+                <label>Contrasena</label>
+                <input type="password" th:field="*{contrasena}" required>
+                <span class="error" th:if="${#fields.hasErrors('contrasena')}" th:errors="*{contrasena}"></span>
+            </div>
+            <button class="btn wide" type="submit">Crear cuenta</button>
+        </form>
+        <p class="auth-link">Ya tienes cuenta? <a th:href="@{/login}">Inicia sesion</a></p>
+    </section>
+</main>
+</body>
+</html>

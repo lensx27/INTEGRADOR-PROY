@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesion</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="auth-page">
+<main class="auth-shell">
+    <section class="auth-copy">
+        <p class="eyebrow">TaskFlow</p>
+        <h1>Gestiona tu dia con claridad.</h1>
+        <p>Ingresa para administrar tus tareas, habitos, recordatorios y notificaciones.</p>
+    </section>
+    <section class="auth-card">
+        <h2>Iniciar sesion</h2>
+        <p class="subtitle">El acceso es obligatorio para usar TaskFlow.</p>
+        <p class="alert" th:if="${error}" th:text="${error}"></p>
+        <form th:action="@{/login}" th:object="${loginForm}" method="post">
+            <div class="field">
+                <label>Correo</label>
+                <input type="email" th:field="*{correo}" autocomplete="email" required>
+                <span class="error" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></span>
+            </div>
+            <div class="field">
+                <label>Contrasena</label>
+                <input type="password" th:field="*{contrasena}" autocomplete="current-password" required>
+                <span class="error" th:if="${#fields.hasErrors('contrasena')}" th:errors="*{contrasena}"></span>
+            </div>
+            <button class="btn wide" type="submit">Entrar</button>
+        </form>
+        <p class="auth-link">No tienes cuenta? <a th:href="@{/registro}">Registrate</a></p>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{shared/head :: head('Tareas')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <div class="header">
+        <h1>Tareas</h1>
+        <a class="btn" th:href="@{/tareas/nuevo}">Nueva tarea</a>
+    </div>
+    <div class="table-wrap">
+        <p class="empty" th:if="${#lists.isEmpty(tareas)}">No hay tareas registradas.</p>
+        <table th:if="${!#lists.isEmpty(tareas)}">
+            <thead><tr><th>ID</th><th>Titulo</th><th>Vence</th><th>Prioridad</th><th>Estado</th><th>Categoria</th><th>Usuario</th><th>Acciones</th></tr></thead>
+            <tbody>
+            <tr th:each="tarea : ${tareas}">
+                <td th:text="${tarea.idTarea}"></td>
+                <td th:text="${tarea.titulo}"></td>
+                <td th:text="${tarea.fechaVencimiento}"></td>
+                <td th:text="${tarea.prioridad}"></td>
+                <td th:text="${tarea.estadoTarea}"></td>
+                <td th:text="${tarea.categoria.nombreCategoria}"></td>
+                <td th:text="${tarea.usuario.nombres + ' ' + tarea.usuario.apellidos}"></td>
+                <td class="actions">
+                    <a class="btn secondary" th:href="@{/tareas/editar/{id}(id=${tarea.idTarea})}">Editar</a>
+                    <a class="btn danger" th:href="@{/tareas/eliminar/{id}(id=${tarea.idTarea})}" onclick="return confirm('Eliminar registro?')">Eliminar</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

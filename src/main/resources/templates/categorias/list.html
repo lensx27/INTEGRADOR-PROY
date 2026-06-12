@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{shared/head :: head('Categorias')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <div class="header">
+        <h1>Categorias</h1>
+        <a class="btn" th:href="@{/categorias/nuevo}">Nueva categoria</a>
+    </div>
+    <div class="table-wrap">
+        <p class="empty" th:if="${#lists.isEmpty(categorias)}">No hay categorias registradas.</p>
+        <table th:if="${!#lists.isEmpty(categorias)}">
+            <thead><tr><th>ID</th><th>Nombre</th><th>Descripcion</th><th>Usuario</th><th>Acciones</th></tr></thead>
+            <tbody>
+            <tr th:each="categoria : ${categorias}">
+                <td th:text="${categoria.idCategoria}"></td>
+                <td th:text="${categoria.nombreCategoria}"></td>
+                <td th:text="${categoria.descripcionCategoria}"></td>
+                <td th:text="${categoria.usuario.nombres + ' ' + categoria.usuario.apellidos}"></td>
+                <td class="actions">
+                    <a class="btn secondary" th:href="@{/categorias/editar/{id}(id=${categoria.idCategoria})}">Editar</a>
+                    <a class="btn danger" th:href="@{/categorias/eliminar/{id}(id=${categoria.idCategoria})}" onclick="return confirm('Eliminar registro?')">Eliminar</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

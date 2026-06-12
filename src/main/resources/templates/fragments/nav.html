@@ -1,0 +1,33 @@
+<aside class="topbar" th:fragment="nav">
+    <a class="brand" th:href="@{/}">
+        <span class="brand-icon">T</span>
+        <span>
+            <strong>Tareas</strong>
+            <small>TaskFlow</small>
+        </span>
+    </a>
+    <div class="nav">
+        <a th:href="@{/}" class="active"><span>IN</span>Inicio</a>
+        <a th:href="@{/tareas}"><span>TA</span>Mis tareas</a>
+        <a th:href="@{/recordatorios}"><span>CA</span>Calendario</a>
+        <a th:href="@{/categorias}"><span>AS</span>Categorias</a>
+        <a th:href="@{/seguimientos}"><span>PR</span>Seguimientos</a>
+        <a th:href="@{/notificaciones}"><span>NO</span>Notas</a>
+        <a th:href="@{/habitos}"><span>HA</span>Habitos</a>
+        <a th:if="${session.usuarioLogueado != null && session.usuarioLogueado.rol == 'ADMIN'}" th:href="@{/admin}"><span>AD</span>Admin</a>
+    </div>
+    <div class="sidebar-note">
+        <strong>No se trata de ser el mejor,</strong>
+        <span>se trata de ser mejor que ayer.</span>
+    </div>
+    <div class="sidebar-user">
+        <span class="avatar" th:text="${session.usuarioLogueado != null ? #strings.substring(session.usuarioLogueado.nombres, 0, 1) : 'U'}">U</span>
+        <div>
+            <strong th:text="${session.usuarioLogueado != null ? session.usuarioLogueado.nombres : 'Usuario'}">Usuario</strong>
+            <small th:text="${session.usuarioLogueado != null ? session.usuarioLogueado.rol : 'TaskFlow'}">TaskFlow</small>
+        </div>
+    </div>
+    <form class="logout-form" th:action="@{/logout}" method="post">
+        <button class="link-button" type="submit">Salir</button>
+    </form>
+</aside>

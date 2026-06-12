@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container notebook-dashboard">
+    <section class="hero-row">
+        <div>
+            <h1 th:text="'Hola, ' + ${session.usuarioLogueado != null ? session.usuarioLogueado.nombres : 'estudiante'} + '!'">Hola, estudiante!</h1>
+            <p class="subtitle">Planifica tu dia, conquista tus metas.</p>
+        </div>
+        <div class="search-actions">
+            <form class="search-box" th:action="@{/tareas}" method="get">
+                <input name="q" placeholder="Buscar tarea..." aria-label="Buscar tarea">
+                <span>O</span>
+            </form>
+            <a class="add-float" th:href="@{/tareas/nuevo}" aria-label="Nueva tarea">+</a>
+        </div>
+    </section>
+
+    <section class="paper-stats">
+        <a class="paper-card lavender" th:href="@{/tareas}">
+            <span>Pendientes</span>
+            <strong th:text="${pendientes}">0</strong>
+        </a>
+        <a class="paper-card green" th:href="@{/tareas}">
+            <span>Completadas</span>
+            <strong th:text="${completadas}">0</strong>
+        </a>
+        <a class="paper-card yellow" th:href="@{/tareas}">
+            <span>Para hoy</span>
+            <strong th:text="${paraHoy}">0</strong>
+        </a>
+        <a class="paper-card blue" th:href="@{/tareas}">
+            <span>Importantes</span>
+            <strong th:text="${importantes}">0</strong>
+        </a>
+    </section>
+
+    <section class="board-grid">
+        <article class="notebook-panel tasks-panel">
+            <div class="panel-title">
+                <h2>Tareas de hoy</h2>
+                <a th:href="@{/tareas}">Ver todas</a>
+            </div>
+            <p class="empty slim" th:if="${#lists.isEmpty(tareasHoy)}">No hay tareas pendientes por ahora.</p>
+            <div class="task-line" th:each="tarea : ${tareasHoy}">
+                <span class="checkmark" th:classappend="${tarea.estadoTarea == 'COMPLETADA'} ? 'done' : ''"></span>
+                <div>
+                    <strong th:text="${tarea.titulo}">Tarea</strong>
+                    <small th:text="${tarea.categoria != null ? tarea.categoria.nombreCategoria : 'Sin categoria'}">Categoria</small>
+                </div>
+                <span class="tag" th:text="${tarea.prioridad}" th:classappend="${tarea.prioridad == 'ALTA'} ? ' high' : (${tarea.prioridad == 'MEDIA'} ? ' medium' : ' low')">Media</span>
+            </div>
+            <a class="inline-add" th:href="@{/tareas/nuevo}">+ Anadir tarea</a>
+        </article>
+
+        <article class="notebook-panel events-panel">
+            <div class="panel-title">
+                <h2>Proximos eventos</h2>
+                <a th:href="@{/recordatorios}">Ver calendario</a>
+            </div>
+            <p class="empty slim" th:if="${#lists.isEmpty(proximosRecordatorios)}">No hay recordatorios.</p>
+            <div class="event-line" th:each="recordatorio : ${proximosRecordatorios}">
+                <div class="date-box">
+                    <strong th:text="${#temporals.format(recordatorio.fechaHora, 'dd')}">15</strong>
+                    <span th:text="${#strings.toUpperCase(#temporals.format(recordatorio.fechaHora, 'MMM'))}">MAY</span>
+                </div>
+                <div>
+                    <strong th:text="${recordatorio.tarea != null ? recordatorio.tarea.titulo : 'Recordatorio'}">Evento</strong>
+                    <small th:text="${recordatorio.mensajeRecordatorio}">Mensaje</small>
+                </div>
+            </div>
+        </article>
+
+        <article class="notebook-panel subjects-panel">
+            <div class="panel-title">
+                <h2>Tareas por categoria</h2>
+                <a th:href="@{/categorias}">Gestionar</a>
+            </div>
+            <div class="pie-wrap">
+                <div class="paper-pie"></div>
+                <div class="legend-list">
+                    <p th:each="categoria, iter : ${categorias}">
+                        <span th:class="${'dot dot-' + (iter.index % 5)}"></span>
+                        <strong th:text="${categoria.nombreCategoria}">Categoria</strong>
+                    </p>
+                    <p th:if="${#lists.isEmpty(categorias)}">Crea categorias para organizar tus tareas.</p>
+                </div>
+            </div>
+        </article>
+
+        <article class="tip-card">
+            <h2>Tip del dia</h2>
+            <p>Divide grandes tareas en pequenos pasos y veras como avanzas sin darte cuenta.</p>
+        </article>
+
+        <article class="notebook-panel habits-panel">
+            <div class="panel-title">
+                <h2>Mis habitos</h2>
+                <a th:href="@{/habitos}">Ver habitos</a>
+            </div>
+            <p class="empty slim" th:if="${#lists.isEmpty(habitos)}">No hay habitos registrados.</p>
+            <div class="habit-line" th:each="habito : ${habitos}">
+                <strong th:text="${habito.nombreHabito}">Habito</strong>
+                <div class="week-dots">
+                    <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+                </div>
+            </div>
+            <a class="inline-add" th:href="@{/habitos/nuevo}">+ Anadir habito</a>
+        </article>
+
+        <article class="notebook-panel notes-panel">
+            <div class="panel-title">
+                <h2>Notas rapidas</h2>
+                <a th:href="@{/notificaciones}">Ver notas</a>
+            </div>
+            <p class="empty slim" th:if="${#lists.isEmpty(notasRapidas)}">No hay notificaciones.</p>
+            <ul>
+                <li th:each="nota : ${notasRapidas}" th:text="${nota.mensaje}">Recordatorio</li>
+            </ul>
+        </article>
+    </section>
+
+    <p class="quote">La disciplina de hoy, es la libertad de manana.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{shared/head :: head('Categoria')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <div class="header">
+        <h1 th:text="${categoria.idCategoria == null ? 'Nueva categoria' : 'Editar categoria'}"></h1>
+        <a class="btn secondary" th:href="@{/categorias}">Volver</a>
+    </div>
+    <form class="form-panel" th:action="@{/categorias/guardar}" th:object="${categoria}" method="post">
+        <input type="hidden" th:field="*{idCategoria}">
+        <div class="grid">
+            <div class="field"><label>Nombre</label><input th:field="*{nombreCategoria}" required></div>
+            <div class="field">
+                <label>Usuario</label>
+                <select th:field="*{usuario.idUsuario}" required>
+                    <option value="">Seleccione</option>
+                    <option th:each="usuario : ${usuarios}" th:value="${usuario.idUsuario}" th:text="${usuario.nombres + ' ' + usuario.apellidos}"></option>
+                </select>
+            </div>
+            <div class="field full"><label>Descripcion</label><textarea th:field="*{descripcionCategoria}"></textarea></div>
+        </div>
+        <div class="actions" style="margin-top:18px"><button class="btn" type="submit">Guardar</button></div>
+    </form>
+</main>
+</body>
+</html>

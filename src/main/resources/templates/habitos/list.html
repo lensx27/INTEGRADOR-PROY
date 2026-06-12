@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{shared/head :: head('Habitos')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <div class="header">
+        <h1>Habitos</h1>
+        <a class="btn" th:href="@{/habitos/nuevo}">Nuevo habito</a>
+    </div>
+    <div class="table-wrap">
+        <p class="empty" th:if="${#lists.isEmpty(habitos)}">No hay habitos registrados.</p>
+        <table th:if="${!#lists.isEmpty(habitos)}">
+            <thead><tr><th>ID</th><th>Nombre</th><th>Frecuencia</th><th>Inicio</th><th>Estado</th><th>Usuario</th><th>Acciones</th></tr></thead>
+            <tbody>
+            <tr th:each="habito : ${habitos}">
+                <td th:text="${habito.idHabito}"></td>
+                <td th:text="${habito.nombreHabito}"></td>
+                <td th:text="${habito.frecuencia}"></td>
+                <td th:text="${habito.fechaInicio}"></td>
+                <td th:text="${habito.estadoHabito}"></td>
+                <td th:text="${habito.usuario.nombres + ' ' + habito.usuario.apellidos}"></td>
+                <td class="actions">
+                    <a class="btn secondary" th:href="@{/habitos/editar/{id}(id=${habito.idHabito})}">Editar</a>
+                    <a class="btn danger" th:href="@{/habitos/eliminar/{id}(id=${habito.idHabito})}" onclick="return confirm('Eliminar registro?')">Eliminar</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

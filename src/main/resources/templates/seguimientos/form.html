@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{shared/head :: head('Seguimiento')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <div class="header">
+        <h1 th:text="${seguimiento.idSeguimiento == null ? 'Nuevo seguimiento' : 'Editar seguimiento'}"></h1>
+        <a class="btn secondary" th:href="@{/seguimientos}">Volver</a>
+    </div>
+    <form class="form-panel" th:action="@{/seguimientos/guardar}" th:object="${seguimiento}" method="post">
+        <input type="hidden" th:field="*{idSeguimiento}">
+        <div class="grid">
+            <div class="field">
+                <label>Habito</label>
+                <select th:field="*{habito.idHabito}" required>
+                    <option value="">Seleccione</option>
+                    <option th:each="habito : ${habitos}" th:value="${habito.idHabito}" th:text="${habito.nombreHabito}"></option>
+                </select>
+            </div>
+            <div class="field"><label>Fecha registro</label><input type="date" th:field="*{fechaRegistro}" required></div>
+            <div class="field">
+                <label>Cumplimiento</label>
+                <select th:field="*{cumplimiento}" required>
+                    <option value="">Seleccione</option>
+                    <option value="SI">SI</option>
+                    <option value="NO">NO</option>
+                    <option value="PARCIAL">PARCIAL</option>
+                </select>
+            </div>
+            <div class="field full"><label>Observacion</label><textarea th:field="*{observacion}"></textarea></div>
+        </div>
+        <div class="actions" style="margin-top:18px"><button class="btn" type="submit">Guardar</button></div>
+    </form>
+</main>
+</body>
+</html>

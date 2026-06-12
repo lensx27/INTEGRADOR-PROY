@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{shared/head :: head('Recordatorios')}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container">
+    <div class="header">
+        <h1>Recordatorios</h1>
+        <a class="btn" th:href="@{/recordatorios/nuevo}">Nuevo recordatorio</a>
+    </div>
+    <div class="table-wrap">
+        <p class="empty" th:if="${#lists.isEmpty(recordatorios)}">No hay recordatorios registrados.</p>
+        <table th:if="${!#lists.isEmpty(recordatorios)}">
+            <thead><tr><th>ID</th><th>Fecha y hora</th><th>Estado</th><th>Tarea</th><th>Usuario</th><th>Mensaje</th><th>Acciones</th></tr></thead>
+            <tbody>
+            <tr th:each="recordatorio : ${recordatorios}">
+                <td th:text="${recordatorio.idRecordatorio}"></td>
+                <td th:text="${recordatorio.fechaHora}"></td>
+                <td th:text="${recordatorio.estadoRecordatorio}"></td>
+                <td th:text="${recordatorio.tarea.titulo}"></td>
+                <td th:text="${recordatorio.usuario.nombres + ' ' + recordatorio.usuario.apellidos}"></td>
+                <td th:text="${recordatorio.mensajeRecordatorio}"></td>
+                <td class="actions">
+                    <a class="btn secondary" th:href="@{/recordatorios/editar/{id}(id=${recordatorio.idRecordatorio})}">Editar</a>
+                    <a class="btn danger" th:href="@{/recordatorios/eliminar/{id}(id=${recordatorio.idRecordatorio})}" onclick="return confirm('Eliminar registro?')">Eliminar</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>
